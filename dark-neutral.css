@@ -1,0 +1,50 @@
+/* Dark Neutral — style spec for AI sessions / handoff
+   Source: style-moodboard (ui-ux-pro-max, based on "interactive-cursor-design" without custom cursor)
+   Usage: drop these variables into :root and reference them in components. */
+
+:root {
+  /* surfaces */
+  --bg: #0e0e10;          /* page background, near-black */
+  --surface: #17171b;     /* cards, panels, nav */
+  --surface2: #1f1f26;    /* hover states, table headers, nested surfaces */
+
+  /* text */
+  --text: #f2f2f5;        /* primary text, near-white */
+  --muted: #8b8b96;       /* secondary text, captions, placeholders */
+
+  /* actions */
+  --primary: #ffffff;     /* primary buttons/links — white on dark */
+  --onprimary: #000000;   /* text on primary buttons */
+  --accent: #ffffff;      /* accents intentionally monochrome */
+  --onaccent: #000000;
+
+  /* structure */
+  --borderc: #2a2a32;     /* hairline borders */
+  --borderw: 1px;
+  --radius: 12px;         /* cards, buttons */
+  --radius-sm: 8px;       /* inputs, small elements */
+
+  /* depth: flat by default, one strong shadow for overlays/featured */
+  --shadow: none;
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, .5);
+
+  /* type + motion */
+  --font: 'Inter', system-ui, sans-serif;
+  --trans: .2s;
+
+  /* semantic */
+  --info: #2563eb;
+  --success: #16a34a;
+  --warn: #d97706;
+  --error: #dc2626;
+}
+
+/* Rules that make it "Dark Neutral" and not just any dark theme:
+   1. No colored accents — links, buttons and highlights stay white/monochrome.
+      Color appears ONLY in semantic feedback (success/warn/error) and content (images, charts).
+   2. Flat surfaces: no shadows on cards; separation comes from --surface vs --bg and hairline borders.
+   3. Micro-interactions: hover scale 1.03 on cards, 1.06 on buttons, transition .2s ease.
+   4. Buttons: primary = white bg + black text; secondary/ghost = transparent + hairline border.
+   5. Inputs: --surface2 fill or transparent with --borderc border, focus ring = white/accent at low opacity.
+   6. Typography: Inter/system sans, no uppercase transforms, no letter-spacing tricks.
+*/

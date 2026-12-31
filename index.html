@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style Moodboard — 51 UI Styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Archivo+Black&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=Press+Start+2P&family=VT323&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ BASE: everything is driven by CSS variables ============ */
+:root{
+  --bg:#ffffff; --surface:#f6f6f6; --surface2:#eeeeee;
+  --text:#111111; --muted:#666666;
+  --primary:#111111; --onprimary:#ffffff;
+  --accent:#0066ff; --onaccent:#ffffff;
+  --borderc:#e0e0e0; --borderw:1px; --bstyle:solid;
+  --radius:10px; --radius-sm:6px;
+  --shadow:0 1px 3px rgba(0,0,0,.08); --shadow-lg:0 8px 24px rgba(0,0,0,.10);
+  --font:'Inter',system-ui,sans-serif; --fontd:'Inter',system-ui,sans-serif;
+  --trans:.2s; --tt:none; --ls:0;
+  --info:#2563eb; --success:#16a34a; --warn:#d97706; --error:#dc2626;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font); background:var(--bg); color:var(--text);
+  line-height:1.5; transition:background .3s, color .3s;
+  padding-bottom:190px;
+}
+h1,h2,h3,h4{font-family:var(--fontd); text-transform:var(--tt); letter-spacing:var(--ls); line-height:1.15}
+a{color:var(--accent)}
+.wrap{max-width:1100px; margin:0 auto; padding:0 24px}
+section{padding:48px 0}
+.label{font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:12px; font-weight:600}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:50; background:var(--surface); border-bottom:var(--borderw) var(--bstyle) var(--borderc); transition:background .3s}
+.nav-inner{max-width:1100px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:28px}
+.logo{font-family:var(--fontd); font-weight:800; font-size:19px; display:flex; align-items:center; gap:9px; text-transform:var(--tt)}
+.logo-dot{width:14px; height:14px; background:var(--primary); border-radius:calc(var(--radius-sm)); display:inline-block}
+.nav-links{display:flex; gap:22px; margin-left:auto; font-size:14px}
+.nav-links a{color:var(--text); text-decoration:none; opacity:.8}
+.nav-links a:hover{opacity:1; color:var(--accent)}
+
+/* buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:var(--font); font-weight:600; font-size:14px;
+  padding:11px 22px; border-radius:var(--radius); border:var(--borderw) var(--bstyle) transparent; cursor:pointer;
+  transition:all var(--trans) ease; text-decoration:none; line-height:1}
+.btn-primary{background:var(--primary); color:var(--onprimary); border-color:var(--primary); box-shadow:var(--shadow-sm,none)}
+.btn-primary:hover{filter:brightness(1.12); transform:translateY(-1px)}
+.btn-secondary{background:var(--accent); color:var(--onaccent); border-color:var(--accent)}
+.btn-secondary:hover{filter:brightness(1.1)}
+.btn-outline{background:transparent; color:var(--text); border-color:var(--borderc)}
+.btn-outline:hover{border-color:var(--primary); color:var(--primary)}
+.btn-ghost{background:transparent; color:var(--accent); border-color:transparent}
+.btn-ghost:hover{background:var(--surface)}
+.btn:disabled,.btn-disabled{opacity:.45; cursor:not-allowed; pointer-events:none}
+.btn-sm{padding:7px 14px; font-size:13px}
+.btn-lg{padding:15px 30px; font-size:16px}
+.btn:active{transform:scale(.97)}
+
+/* hero */
+.hero{padding:72px 0 56px}
+.badge{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:5px 12px; border-radius:calc(var(--radius) + 6px);
+  background:var(--surface); border:var(--borderw) var(--bstyle) var(--borderc); color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
+.hero h1{font-size:clamp(2.4rem,5.5vw,4rem); margin:18px 0 16px; font-weight:800}
+.hero .lead{font-size:18px; color:var(--muted); max-width:600px; margin-bottom:30px}
+.hero-actions{display:flex; gap:14px; flex-wrap:wrap}
+
+/* stats */
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px}
+.stat{background:var(--surface); border:var(--borderw) var(--bstyle) var(--borderc); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+.stat b{font-size:30px; font-family:var(--fontd); display:block}
+.stat span{color:var(--muted); font-size:13px}
+
+/* cards */
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
+.card{background:var(--surface); border:var(--borderw) var(--bstyle) var(--borderc); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow); transition:all var(--trans) ease}
+.card:hover{box-shadow:var(--shadow-lg); transform:translateY(-2px)}
+.card .icon{width:42px; height:42px; border-radius:var(--radius-sm); background:var(--primary); color:var(--onprimary); display:flex; align-items:center; justify-content:center; margin-bottom:16px}
+.card h3{font-size:18px; margin-bottom:8px}
+.card p{color:var(--muted); font-size:14px; margin-bottom:14px}
+.card a{font-size:14px; font-weight:600; text-decoration:none}
+
+/* pricing */
+.pricing{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; align-items:start}
+.price-card{background:var(--surface); border:var(--borderw) var(--bstyle) var(--borderc); border-radius:var(--radius); padding:30px; box-shadow:var(--shadow)}
+.price-card.featured{background:var(--primary); color:var(--onprimary); border-color:var(--primary); box-shadow:var(--shadow-lg)}
+.price-card.featured p,.price-card.featured li{color:var(--onprimary); opacity:.85}
+.price{font-size:42px; font-family:var(--fontd); font-weight:800; margin:10px 0}
+.price small{font-size:15px; font-weight:400; opacity:.7}
+.price-card ul{list-style:none; margin:18px 0 22px}
+.price-card li{padding:7px 0; font-size:14px; display:flex; gap:9px; align-items:center}
+.price-card li::before{content:"✓"; font-weight:700; color:var(--accent)}
+.price-card.featured li::before{color:inherit}
+
+/* chips */
+.chips{display:flex; gap:10px; flex-wrap:wrap}
+.chip{font-size:13px; font-weight:600; padding:6px 14px; border-radius:999px; background:var(--surface); border:var(--borderw) var(--bstyle) var(--borderc)}
+.chip.solid{background:var(--primary); color:var(--onprimary); border-color:var(--primary)}
+.chip.accent{background:var(--accent); color:var(--onaccent); border-color:var(--accent)}
+.chip.outline{background:transparent; border-color:var(--accent); color:var(--accent)}
+
+/* alerts */
+.alert{padding:14px 18px; border-radius:var(--radius); border:var(--borderw) var(--bstyle); margin-bottom:12px; font-size:14px; display:flex; gap:10px; align-items:center; background:var(--surface)}
+.alert-info{border-color:var(--info); color:var(--info)}
+.alert-success{border-color:var(--success); color:var(--success)}
+.alert-warn{border-color:var(--warn); color:var(--warn)}
+.alert-error{border-color:var(--error); color:var(--error)}
+
+/* form */
+.form-card{background:var(--surface); border:var(--borderw) var(--bstyle) var(--borderc); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow); max-width:560px}
+.field{margin-bottom:18px}
+.field label{display:block; font-size:13px; font-weight:600; margin-bottom:7px}
+.field .help{font-size:12px; color:var(--muted); margin-top:5px}
+input[type=text],input[type=email],select,textarea{width:100%; font-family:var(--font); font-size:14px; padding:11px 14px;
+  border-radius:var(--radius-sm); border:var(--borderw) var(--bstyle) var(--borderc); background:var(--bg); color:var(--text); transition:border-color var(--trans)}
+input:focus,select:focus,textarea:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent)}
+textarea{resize:vertical; min-height:80px}
+.check-row{display:flex; gap:18px; flex-wrap:wrap; margin-bottom:18px}
+.check{display:flex; align-items:center; gap:8px; font-size:14px; cursor:pointer}
+.check input{accent-color:var(--accent); width:17px; height:17px; cursor:pointer}
+.switch{position:relative; width:44px; height:24px; display:inline-block}
+.switch input{opacity:0; width:0; height:0}
+.switch .track{position:absolute; inset:0; background:var(--surface2); border:var(--borderw) var(--bstyle) var(--borderc); border-radius:999px; transition:var(--trans); cursor:pointer}
+.switch .track::before{content:""; position:absolute; width:16px; height:16px; border-radius:50%; background:var(--muted); top:50%; transform:translateY(-50%); left:3px; transition:var(--trans)}
+.switch input:checked + .track{background:var(--accent); border-color:var(--accent)}
+.switch input:checked + .track::before{left:22px; background:#fff}
+input[type=range]{width:100%; accent-color:var(--accent)}
+
+/* typography */
+.type-demo h1{font-size:2.4rem; margin-bottom:8px}
+.type-demo h2{font-size:1.9rem; margin:20px 0 8px}
+.type-demo h3{font-size:1.5rem; margin:20px 0 8px}
+.type-demo h4{font-size:1.15rem; margin:20px 0 8px}
+.type-demo p{margin-bottom:12px; max-width:640px}
+.type-demo .small{font-size:13px; color:var(--muted)}
+blockquote{border-left:4px solid var(--accent); padding:6px 0 6px 20px; font-size:19px; font-style:italic; margin:20px 0; color:var(--muted)}
+code.inline{font-family:'IBM Plex Mono',monospace; background:var(--surface); border:var(--borderw) var(--bstyle) var(--borderc); padding:2px 7px; border-radius:var(--radius-sm); font-size:13px}
+
+/* table */
+table{width:100%; border-collapse:collapse; font-size:14px; background:var(--surface); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+th{font-family:var(--fontd); text-align:left; padding:12px 16px; background:var(--surface2); border-bottom:var(--borderw) var(--bstyle) var(--borderc); font-size:12px; text-transform:uppercase; letter-spacing:.06em}
+td{padding:11px 16px; border-bottom:var(--borderw) var(--bstyle) var(--borderc)}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:background var(--trans)}
+tbody tr:hover{background:var(--surface2)}
+
+/* footer */
+footer{border-top:var(--borderw) var(--bstyle) var(--borderc); padding:34px 0; margin-top:30px; color:var(--muted); font-size:14px; background:var(--surface)}
+
+/* ============ STICKY DOCK ============ */
+.dock{position:fixed; left:0; right:0; bottom:0; z-index:100; background:rgba(20,20,22,.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.12); color:#eee; padding:10px 0 12px}
+.dock-meta{max-width:1100px; margin:0 auto; padding:0 16px 8px; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap}
+.dock-meta b{font-size:15px}
+.dock-meta .cat{font-size:11px; background:rgba(255,255,255,.14); padding:3px 9px; border-radius:99px; text-transform:uppercase; letter-spacing:.06em}
+.dock-meta .best{font-size:12px; color:#aaa; flex:1; min-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.dock-meta .count{font-size:12px; color:#888; font-variant-numeric:tabular-nums}
+.dock-row{max-width:1100px; margin:0 auto; padding:0 8px; display:flex; align-items:center; gap:6px}
+.dock-arrow{flex:none; width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); color:#fff; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center}
+.dock-arrow:hover{background:rgba(255,255,255,.2)}
+.dock-chips{display:flex; gap:6px; overflow-x:auto; scrollbar-width:thin; padding:4px 2px; flex:1}
+.dock-chips::-webkit-scrollbar{height:5px}
+.dock-chips::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25); border-radius:99px}
+.dchip{flex:none; font-size:12px; font-weight:500; padding:7px 13px; border-radius:99px; border:1px solid rgba(255,255,255,.15); background:transparent; color:#ccc; cursor:pointer; white-space:nowrap; font-family:'Inter',sans-serif}
+.dchip:hover{background:rgba(255,255,255,.12); color:#fff}
+.dchip.active{background:#fff; color:#111; border-color:#fff; font-weight:700}
+.kbd-hint{max-width:1100px; margin:6px auto 0; padding:0 16px; font-size:11px; color:#777; display:flex; align-items:center; gap:10px}
+.dock-btn{font-family:'Inter',sans-serif; font-size:11px; font-weight:600; padding:5px 12px; border-radius:99px; border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.1); color:#eee; cursor:pointer; white-space:nowrap}
+.dock-btn:hover{background:rgba(255,255,255,.22)}
+.dock-btn.copied{background:#3ecf6e; border-color:#3ecf6e; color:#062b12}
+#promptPanel{display:none; max-width:1100px; margin:0 auto 8px; padding:0 16px}
+#promptPanel.open{display:block}
+#promptPanel textarea{width:100%; height:180px; resize:vertical; background:#111; color:#cde; border:1px solid rgba(255,255,255,.2);
+  border-radius:8px; font-family:'IBM Plex Mono',monospace; font-size:11.5px; line-height:1.5; padding:10px 12px; box-sizing:border-box}
+@media (max-width:640px){ .nav-links{display:none} .dock-meta .best{display:none} }
+</style>
+<style id="xcss"></style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo"><span class="logo-dot"></span>Acme</div>
+    <nav class="nav-links">
+      <a href="#">Product</a><a href="#">Features</a><a href="#">Pricing</a><a href="#">About</a>
+    </nav>
+    <button class="btn btn-primary btn-sm">Get started</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="badge">● New — v2.0 is live</span>
+    <h1>Design that ships<br>products people love.</h1>
+    <p class="lead">Acme is the workspace for modern teams. Plan, build and measure — all in one fast, beautiful interface that stays out of your way.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary btn-lg">Start free trial</button>
+      <button class="btn btn-outline btn-lg">Watch demo →</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">By the numbers</div>
+    <div class="stats">
+      <div class="stat"><b>12,400+</b><span>Active teams</span></div>
+      <div class="stat"><b>99.99%</b><span>Uptime SLA</span></div>
+      <div class="stat"><b>4.9 / 5</b><span>Average rating</span></div>
+      <div class="stat"><b>38 ms</b><span>Median response</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Features</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>Instant sync</h3>
+        <p>Every change replicates across devices in milliseconds — no spinners, no conflicts, no drama.</p>
+        <a href="#">Learn more →</a>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <h3>Private by default</h3>
+        <p>End-to-end encryption and granular permissions keep your work exactly where it belongs.</p>
+        <a href="#">Learn more →</a>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Automations</h3>
+        <p>Turn repetitive busywork into rules that run themselves — set once, save hours every week.</p>
+        <a href="#">Learn more →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Pricing</div>
+    <div class="pricing">
+      <div class="price-card">
+        <h3>Starter</h3>
+        <div class="price">$0<small> /mo</small></div>
+        <ul><li>3 projects</li><li>Basic analytics</li><li>Community support</li></ul>
+        <button class="btn btn-outline" style="width:100%">Choose Starter</button>
+      </div>
+      <div class="price-card featured">
+        <h3>Pro</h3>
+        <div class="price">$12<small> /mo</small></div>
+        <ul><li>Unlimited projects</li><li>Automations & API</li><li>Priority support</li><li>Custom domains</li></ul>
+        <button class="btn btn-secondary" style="width:100%">Choose Pro</button>
+      </div>
+      <div class="price-card">
+        <h3>Enterprise</h3>
+        <div class="price">$49<small> /mo</small></div>
+        <ul><li>SSO & SCIM</li><li>Audit logs</li><li>Dedicated manager</li></ul>
+        <button class="btn btn-outline" style="width:100%">Contact sales</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Buttons & chips</div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-outline">Outline</button>
+      <button class="btn btn-ghost">Ghost</button>
+      <button class="btn btn-primary btn-disabled" disabled>Disabled</button>
+      <button class="btn btn-primary btn-sm">Small</button>
+    </div>
+    <div class="chips">
+      <span class="chip">Default</span><span class="chip solid">Solid</span><span class="chip accent">Accent</span><span class="chip outline">Outline</span><span class="chip">beta</span><span class="chip">v2.0</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Feedback</div>
+    <div class="alert alert-info">ℹ Heads up — a new version is available.</div>
+    <div class="alert alert-success">✓ Payment successful. Your receipt was emailed.</div>
+    <div class="alert alert-warn">⚠ Storage almost full — 92% used.</div>
+    <div class="alert alert-error">✕ Sync failed. Check your connection and retry.</div>
+  </section>
+
+  <section>
+    <div class="label">Form</div>
+    <div class="form-card">
+      <div class="field">
+        <label for="f-name">Full name</label>
+        <input type="text" id="f-name" placeholder="Ada Lovelace">
+      </div>
+      <div class="field">
+        <label for="f-mail">Email</label>
+        <input type="email" id="f-mail" placeholder="ada@example.com">
+        <div class="help">We'll never share your email.</div>
+      </div>
+      <div class="field">
+        <label for="f-plan">Plan</label>
+        <select id="f-plan"><option>Starter</option><option>Pro</option><option>Enterprise</option></select>
+      </div>
+      <div class="field">
+        <label for="f-msg">Message</label>
+        <textarea id="f-msg" placeholder="Tell us about your project…"></textarea>
+      </div>
+      <div class="check-row">
+        <label class="check"><input type="checkbox" checked> Newsletter</label>
+        <label class="check"><input type="checkbox"> Beta access</label>
+        <label class="check"><input type="radio" name="r" checked> Monthly</label>
+        <label class="check"><input type="radio" name="r"> Yearly</label>
+      </div>
+      <div class="check-row" style="align-items:center">
+        <label class="switch"><input type="checkbox" checked><span class="track"></span></label>
+        <span style="font-size:14px">Notifications</span>
+        <input type="range" style="flex:1; min-width:120px">
+      </div>
+      <button class="btn btn-primary">Submit</button>
+    </div>
+  </section>
+
+  <section class="type-demo">
+    <div class="label">Typography</div>
+    <h1>Heading one</h1>
+    <h2>Heading two</h2>
+    <h3>Heading three</h3>
+    <h4>Heading four</h4>
+    <p>Body copy at a comfortable reading size. Good typography is invisible — it carries meaning without demanding attention, like <code class="inline">inline code</code> inside a sentence.</p>
+    <p class="small">Small text for captions, metadata and fine print — 13px, muted.</p>
+    <blockquote>“The details are not the details. They make the design.” — Charles Eames</blockquote>
+  </section>
+
+  <section>
+    <div class="label">Data table</div>
+    <table>
+      <thead><tr><th>Project</th><th>Status</th><th>Owner</th><th>Progress</th></tr></thead>
+      <tbody>
+        <tr><td>Website redesign</td><td><span class="chip accent">Active</span></td><td>Ada</td><td>78%</td></tr>
+        <tr><td>Mobile app v2</td><td><span class="chip solid">Review</span></td><td>Grace</td><td>91%</td></tr>
+        <tr><td>API migration</td><td><span class="chip">Planned</span></td><td>Linus</td><td>12%</td></tr>
+        <tr><td>Design system</td><td><span class="chip accent">Active</span></td><td>Margaret</td><td>64%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Acme Inc. — Same content, 51 different skins. Use ← → arrow keys to browse.</div>
+</footer>
+
+<div class="dock">
+  <div class="dock-meta">
+    <b id="dName">—</b>
+    <span class="cat" id="dCat">—</span>
+    <span class="best" id="dBest">—</span>
+    <span class="count" id="dCount">—</span>
+  </div>
+  <div class="dock-row">
+    <button class="dock-arrow" id="dPrev" aria-label="Previous style">←</button>
+    <div class="dock-chips" id="dChips"></div>
+    <button class="dock-arrow" id="dNext" aria-label="Next style">→</button>
+  </div>
+  <div id="promptPanel"><textarea id="promptText" readonly spellcheck="false"></textarea></div>
+  <div class="kbd-hint">
+    <button class="dock-btn" id="dCopy">Copy style prompt</button>
+    <button class="dock-btn" id="dView">View prompt</button>
+    <span>← → navigate · click a chip · URL hash is shareable</span>
+  </div>
+</div>
+
+<script>
+/* helper: merge over light defaults */
+function T(o){ return Object.assign({
+  bg:'#ffffff', surface:'#f6f6f6', surface2:'#ececec', text:'#141414', muted:'#5f5f5f',
+  primary:'#141414', onprimary:'#ffffff', accent:'#0066ff', onaccent:'#ffffff',
+  borderc:'#e2e2e2', borderw:'1px', radius:'10px', radiussm:'6px',
+  shadow:'0 1px 3px rgba(0,0,0,.08)', shadowlg:'0 8px 24px rgba(0,0,0,.1)',
+  font:"'Inter',system-ui,sans-serif", fontd:"'Inter',system-ui,sans-serif",
+  trans:'.2s', tt:'none', ls:'0', css:''
+}, o); }
+
+const THEMES = [
+/* 1 */ T({id:'minimalism-and-swiss-style', name:'Minimalism & Swiss', cat:'Classic', best:'Enterprise, dashboards, docs, SaaS, professional tools',
+  surface:'#ffffff', borderc:'#111111', radius:'0px', radiussm:'0px', shadow:'none', shadowlg:'none', accent:'#e2001a',
+  css:`.card,.stat,.price-card,.form-card,table{border-width:1px}.hero h1{font-weight:900;letter-spacing:-.02em}.logo-dot{border-radius:0}`}),
+/* 2 */ T({id:'neumorphism', name:'Neumorphism', cat:'Soft UI', best:'Wellness, meditation, fitness, minimal interaction UIs',
+  bg:'#e0e5ec', surface:'#e0e5ec', surface2:'#d1d6e0', text:'#4a5568', muted:'#8a94a6', primary:'#7aaed6', onprimary:'#fff',
+  accent:'#6c9bcf', borderc:'#e0e5ec', radius:'16px', radiussm:'12px',
+  shadow:'-6px -6px 14px rgba(255,255,255,.9), 6px 6px 14px rgba(163,177,198,.55)',
+  shadowlg:'-8px -8px 20px rgba(255,255,255,.9), 8px 8px 20px rgba(163,177,198,.6)',
+  css:`.card,.stat,.price-card,.form-card,.badge,.chip{border-color:transparent}
+  .btn-primary,.btn-secondary{box-shadow:-4px -4px 10px rgba(255,255,255,.9),4px 4px 10px rgba(163,177,198,.5)}
+  input,select,textarea{background:#e0e5ec;box-shadow:inset 3px 3px 7px rgba(163,177,198,.5),inset -3px -3px 7px rgba(255,255,255,.9);border-color:transparent}
+  .nav{box-shadow:0 4px 12px rgba(163,177,198,.4)}`}),
+/* 3 */ T({id:'glassmorphism', name:'Glassmorphism', cat:'Modern', best:'SaaS, fintech dashboards, lifestyle apps, overlays',
+  bg:'linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%)', surface:'rgba(255,255,255,.14)', surface2:'rgba(255,255,255,.22)',
+  text:'#ffffff', muted:'rgba(255,255,255,.75)', primary:'rgba(255,255,255,.9)', onprimary:'#4a3b8f', accent:'#ffd6ff', onaccent:'#5b2a86',
+  borderc:'rgba(255,255,255,.25)', radius:'18px', radiussm:'12px', shadow:'0 8px 32px rgba(31,38,135,.25)', shadowlg:'0 12px 40px rgba(31,38,135,.35)',
+  css:`body{background:linear-gradient(135deg,#667eea,#764ba2 50%,#f093fb);background-attachment:fixed}
+  .card,.stat,.price-card,.form-card,table,.nav,.badge,.chip,.alert{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(255,255,255,.14)}
+  .price-card.featured{background:rgba(255,255,255,.28)}
+  input,select,textarea{background:rgba(255,255,255,.12);color:#fff}input::placeholder,textarea::placeholder{color:rgba(255,255,255,.55)}
+  .btn-outline{color:#fff}.alert{color:#fff}`}),
+/* 4 */ T({id:'brutalism', name:'Brutalism', cat:'Raw', best:'Portfolios, art projects, counter-culture, editorial, tech blogs',
+  surface:'#ffffff', borderc:'#000000', borderw:'3px', radius:'0px', radiussm:'0px', primary:'#0000ff', accent:'#ff0000',
+  shadow:'none', shadowlg:'none', font:"'Space Mono',monospace", fontd:"'Space Mono',monospace", trans:'0s', tt:'uppercase',
+  css:`.hero h1{font-weight:700}.btn{text-transform:uppercase}.btn-primary:hover{transform:none;background:#ff0000;border-color:#ff0000}
+  .logo-dot{border-radius:0;background:#ff0000}h1,h2,h3,h4{font-weight:700}`}),
+/* 5 */ T({id:'3d-and-hyperrealism', name:'3D & Hyperrealism', cat:'Immersive', best:'Gaming, product showcases, entertainment',
+  bg:'#0a1526', surface:'linear-gradient(145deg,#16273f,#0e1c30)', surface2:'#1c3252', text:'#e8eef7', muted:'#8fa3bd',
+  primary:'#ffd700', onprimary:'#1a1a1a', accent:'#4da3ff', borderc:'rgba(255,255,255,.08)', radius:'14px', radiussm:'10px',
+  shadow:'0 10px 30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08)', shadowlg:'0 24px 60px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1)',
+  css:`.card,.stat,.price-card,.form-card{background:linear-gradient(145deg,#16273f,#0e1c30)}
+  .card:hover{transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-4px)}
+  .btn-primary{background:linear-gradient(180deg,#ffe27a,#eab308);border-color:#eab308;color:#221b00;box-shadow:0 4px 0 #92690a,0 8px 16px rgba(0,0,0,.4)}
+  .btn-primary:hover{filter:none;transform:translateY(1px);box-shadow:0 2px 0 #92690a}
+  .price-card.featured{background:linear-gradient(145deg,#3a2f05,#231d02)}`}),
+/* 6 */ T({id:'vibrant-and-block-based', name:'Vibrant & Block-based', cat:'Bold', best:'Creative agencies, events, youth brands',
+  surface:'#ffffff', borderc:'#111111', borderw:'2px', radius:'0px', radiussm:'0px', primary:'#bf00ff', accent:'#00c853', onaccent:'#fff',
+  shadow:'none', shadowlg:'none', fontd:"'Archivo Black',sans-serif", tt:'uppercase',
+  css:`.hero h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+  .stat:nth-child(1){background:#ffe600}.stat:nth-child(1) *{color:#111}
+  .stat:nth-child(2){background:#bf00ff}.stat:nth-child(2) *{color:#fff}
+  .stat:nth-child(3){background:#00c853}.stat:nth-child(3) *{color:#fff}
+  .stat:nth-child(4){background:#ff1493}.stat:nth-child(4) *{color:#fff}
+  .stat span{color:inherit;opacity:.75}`}),
+/* 7 */ T({id:'dark-mode-oled', name:'Dark Mode (OLED)', cat:'Dark', best:'Media apps, battery-conscious mobile, dev tools',
+  bg:'#000000', surface:'#121212', surface2:'#1d1d1d', text:'#ffffff', muted:'#a0a0a0', primary:'#ffffff', onprimary:'#000000',
+  accent:'#00e5ff', onaccent:'#002228', borderc:'#262626', radius:'12px', radiussm:'8px',
+  shadow:'0 2px 10px rgba(0,0,0,.6)', shadowlg:'0 12px 32px rgba(0,0,0,.7)',
+  css:`.accent,.chip.accent{text-shadow:0 0 12px rgba(0,229,255,.5)}a{text-shadow:0 0 10px rgba(0,229,255,.35)}`}),
+/* 8 */ T({id:'accessible-and-ethical', name:'Accessible & Ethical', cat:'Inclusive', best:'Government, healthcare, banking, public services',
+  surface:'#ffffff', text:'#1a1a1a', muted:'#444444', primary:'#005a9c', accent:'#005a9c', borderc:'#767676', radius:'4px', radiussm:'3px',
+  shadow:'none', shadowlg:'0 2px 6px rgba(0,0,0,.2)',
+  css:`body{font-size:17px}a{text-decoration:underline}
+  *:focus-visible{outline:4px solid #ffbf47 !important; outline-offset:2px; box-shadow:none !important}
+  .btn{min-height:44px;min-width:44px}`}),
+/* 9 */ T({id:'claymorphism', name:'Claymorphism', cat:'Soft UI', best:'Kids apps, playful products, casual games, edtech',
+  bg:'#fdf0e7', surface:'#ffffff', surface2:'#fbe4d5', text:'#4a3f55', muted:'#9c8ba8', primary:'#ff8fa3', onprimary:'#fff',
+  accent:'#6cb4ee', borderc:'#fbe4d5', radius:'24px', radiussm:'16px', font:"'Nunito',sans-serif", fontd:"'Nunito',sans-serif",
+  shadow:'inset -2px -2px 8px rgba(255,255,255,.9), inset 2px 2px 8px rgba(190,160,140,.15), 6px 8px 16px rgba(190,150,130,.25)',
+  shadowlg:'inset -2px -2px 8px rgba(255,255,255,.9), 10px 14px 28px rgba(190,150,130,.3)',
+  css:`.btn{border-radius:20px;box-shadow:inset -2px -2px 6px rgba(255,255,255,.4),inset 2px 2px 6px rgba(0,0,0,.06),4px 5px 10px rgba(190,150,130,.3);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+  .btn:hover{transform:scale(1.05)}
+  input,select,textarea{background:#fdf0e7;border-color:#f3ddca}
+  h1,h2,h3{font-weight:800}`}),
+/* 10 */ T({id:'aurora-ui', name:'Aurora UI', cat:'Immersive', best:'AI products, creative tools, premium landing pages',
+  bg:'#060b1a', surface:'rgba(255,255,255,.06)', surface2:'rgba(255,255,255,.1)', text:'#eef2ff', muted:'#9aa5c8',
+  primary:'#ffffff', onprimary:'#101838', accent:'#7dd3fc', onaccent:'#082638', borderc:'rgba(255,255,255,.12)', radius:'18px', radiussm:'12px',
+  shadow:'0 8px 30px rgba(0,0,0,.4)', shadowlg:'0 16px 50px rgba(0,0,0,.5)',
+  css:`body::before{content:"";position:fixed;inset:-20%;z-index:-1;filter:blur(90px) saturate(1.3);opacity:.55;
+  background:conic-gradient(from 0deg at 30% 30%,#0080ff,#8b00ff,#ff1493,#0080ff),radial-gradient(circle at 70% 70%,#00e5a0,transparent 60%);
+  animation:aurora 14s linear infinite}
+  @keyframes aurora{50%{transform:rotate(8deg) scale(1.15)}100%{transform:rotate(0) scale(1)}}
+  .card,.stat,.price-card,.form-card,table,.nav,.badge,.chip{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  input,select,textarea{background:rgba(255,255,255,.07);color:#fff}input::placeholder,textarea::placeholder{color:rgba(255,255,255,.45)}
+  .price-card.featured{background:rgba(255,255,255,.16)}`}),
+/* 11 */ T({id:'retro-futurism', name:'Retro-Futurism', cat:'Retro', best:'Music, gaming, synthwave brands, events',
+  bg:'#1a1a2e', surface:'#232342', surface2:'#2c2c52', text:'#e5e5ff', muted:'#9090b8', primary:'#ff006e', accent:'#00ffff', onaccent:'#003333',
+  borderc:'#3a3a66', radius:'6px', radiussm:'4px', font:"'VT323',monospace", fontd:"'Orbitron',monospace",
+  shadow:'0 0 20px rgba(255,0,110,.15)', shadowlg:'0 0 40px rgba(0,255,255,.2)',
+  css:`body{font-size:19px}body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+  h1,h2,h3,.price,.stat b{color:#00ffff;text-shadow:0 0 12px rgba(0,255,255,.6),3px 3px 0 #ff006e}
+  .btn-primary{box-shadow:0 0 16px rgba(255,0,110,.55)}
+  .btn-secondary{box-shadow:0 0 16px rgba(0,255,255,.45)}`}),
+/* 12 */ T({id:'flat-design', name:'Flat Design', cat:'Classic', best:'Consumer apps, startups, clean marketing sites',
+  surface:'#ecf0f1', surface2:'#dfe4e6', primary:'#2980b9', accent:'#e74c3c', radius:'3px', radiussm:'2px',
+  shadow:'none', shadowlg:'none', borderc:'#d5dbdb',
+  css:`.btn{border-radius:3px}.card:hover{transform:none;box-shadow:none;background:#e4e9ea}`}),
+/* 13 */ T({id:'skeuomorphism', name:'Skeuomorphism', cat:'Classic', best:'Music/audio apps, nostalgia UIs, realistic tools',
+  bg:'#c9c2b4', surface:'linear-gradient(180deg,#f2efe8,#ddd6c8)', surface2:'#b8b0a0', text:'#3a332a', muted:'#7a7060',
+  primary:'#4a90d9', accent:'#8b4513', borderc:'#a39a88', radius:'10px', radiussm:'6px',
+  shadow:'0 1px 0 rgba(255,255,255,.7) inset, 0 2px 5px rgba(0,0,0,.3)', shadowlg:'0 1px 0 rgba(255,255,255,.7) inset, 0 8px 20px rgba(0,0,0,.35)',
+  font:"Georgia,serif",
+  css:`.card,.stat,.price-card,.form-card{background:linear-gradient(180deg,#f2efe8,#ddd6c8)}
+  body{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.015) 0 2px,transparent 2px 4px)}
+  .btn-primary,.btn-secondary{background:linear-gradient(180deg,#7db5f0,#3a78c2);border:1px solid #2c5a94;text-shadow:0 1px 1px rgba(0,0,0,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(0,0,0,.3)}
+  .btn-outline,.btn-ghost{background:linear-gradient(180deg,#ffffff,#dcd5c5);color:#3a332a;border:1px solid #a39a88;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 3px rgba(0,0,0,.2)}
+  input,select,textarea{background:#fdfcf8;box-shadow:inset 0 2px 4px rgba(0,0,0,.15)}
+  .nav{background:linear-gradient(180deg,#efece4,#d8d1c2)}`}),
+/* 14 */ T({id:'liquid-glass', name:'Liquid Glass', cat:'Modern', best:'Apple-ecosystem apps, premium consumer products',
+  bg:'#5a7ca8', surface:'rgba(255,255,255,.35)', surface2:'rgba(255,255,255,.45)', text:'#1c2b3a', muted:'rgba(28,43,58,.65)',
+  primary:'rgba(255,255,255,.85)', onprimary:'#1c2b3a', accent:'#0a84ff', borderc:'rgba(255,255,255,.5)', radius:'22px', radiussm:'14px',
+  shadow:'0 8px 32px rgba(20,40,70,.18)', shadowlg:'0 16px 48px rgba(20,40,70,.25)',
+  css:`body{background:radial-gradient(circle at 20% 20%,#a8c8ec,transparent 50%),radial-gradient(circle at 80% 30%,#f0b8d8,transparent 50%),radial-gradient(circle at 50% 90%,#8fd8c8,transparent 55%),linear-gradient(160deg,#7ea2cc,#5a7ca8);background-attachment:fixed}
+  .card,.stat,.price-card,.form-card,table,.nav,.badge,.chip{backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);background:rgba(255,255,255,.32)}
+  input,select,textarea{background:rgba(255,255,255,.4)}
+  .price-card.featured{background:rgba(255,255,255,.5);color:#1c2b3a}
+  .price-card.featured p,.price-card.featured li{color:#1c2b3a}`}),
+/* 15 */ T({id:'motion-driven', name:'Motion-Driven', cat:'Modern', best:'Marketing sites, product launches, storytelling',
+  primary:'#6c3cff', accent:'#00d4a6', radius:'14px', radiussm:'10px',
+  shadow:'0 4px 14px rgba(108,60,255,.1)', shadowlg:'0 16px 40px rgba(108,60,255,.18)',
+  css:`@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  section>*{animation:rise .7s cubic-bezier(.2,.7,.3,1) both}
+  section>*:nth-child(2){animation-delay:.12s}
+  .card{transition:transform .45s cubic-bezier(.2,.7,.3,1.4),box-shadow .45s}
+  .card:hover{transform:translateY(-8px) scale(1.02)}
+  .btn{transition:all .35s cubic-bezier(.2,.7,.3,1.5)}.btn:hover{transform:translateY(-3px) scale(1.03)}
+  .btn:active{transform:scale(.94)}`}),
+/* 16 */ T({id:'micro-interactions', name:'Micro-interactions', cat:'Modern', best:'Consumer SaaS, mobile apps, habit products',
+  primary:'#22c55e', onprimary:'#fff', accent:'#6366f1', radius:'12px', radiussm:'8px',
+  css:`.btn{transition:all .09s ease}.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.92)}
+  .chip{transition:all .09s}.chip:hover{transform:translateY(-2px)}
+  .card{transition:transform .12s}.card:hover{transform:translateY(-2px)}
+  input{transition:box-shadow .09s,border-color .09s}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .check input:checked{animation:pop .25s}`}),
+/* 17 */ T({id:'inclusive-design', name:'Inclusive Design', cat:'Inclusive', best:'Public sector, education, health, global products',
+  surface:'#ffffff', text:'#000000', muted:'#3d3d3d', primary:'#0b5394', accent:'#0b5394', borderc:'#595959', radius:'6px', radiussm:'4px',
+  shadow:'none', shadowlg:'0 2px 8px rgba(0,0,0,.25)',
+  css:`body{font-size:17px}a{text-decoration:underline}
+  *:focus-visible{outline:4px solid #f2c744 !important;outline-offset:2px;box-shadow:none !important}
+  .alert::before{font-size:18px}.btn{min-height:44px}`}),
+/* 18 */ T({id:'zero-interface', name:'Zero Interface', cat:'Minimal', best:'Ambient/AI-first products, calm tech',
+  bg:'#fafafa', surface:'#fafafa', surface2:'#f0f0f0', text:'#333', muted:'#999', primary:'#333', accent:'#666',
+  borderc:'#fafafa', shadow:'none', shadowlg:'none', radius:'8px', radiussm:'6px',
+  css:`.card,.stat,.price-card,.form-card,.nav,.badge,.chip,table{opacity:.35;transition:opacity .4s}
+  .card:hover,.stat:hover,.price-card:hover,.form-card:hover,.nav:hover,table:hover{opacity:1;box-shadow:none;transform:none}
+  .hero *{transition:opacity .4s}.btn{border-color:#ddd}`}),
+/* 19 */ T({id:'soft-ui-evolution', name:'Soft UI Evolution', cat:'Soft UI', best:'Modern SaaS that wants softness + accessibility',
+  bg:'#eef1f6', surface:'#ffffff', surface2:'#e4e9f0', text:'#2d3748', muted:'#718096', primary:'#4a6fa5', accent:'#4a6fa5',
+  radius:'10px', radiussm:'8px', shadow:'0 2px 5px rgba(45,55,72,.08), 0 1px 2px rgba(45,55,72,.06)', shadowlg:'0 10px 25px rgba(45,55,72,.12)',
+  css:`.btn-primary,.btn-secondary{box-shadow:0 2px 5px rgba(74,111,165,.35)}`}),
+/* 20 */ T({id:'data-dense-dashboard', name:'Data-Dense Dashboard', cat:'Productivity', best:'Analytics, ops consoles, fintech, admin panels',
+  bg:'#f5f5f5', surface:'#ffffff', text:'#1f2937', muted:'#6b7280', primary:'#2563eb', accent:'#2563eb', radius:'4px', radiussm:'3px',
+  shadow:'0 1px 2px rgba(0,0,0,.06)', shadowlg:'0 4px 12px rgba(0,0,0,.1)',
+  css:`body{font-size:13px}.card,.stat,.price-card{padding:14px}.stat b{font-size:22px}
+  section{padding:26px 0}.hero{padding:34px 0 24px}.hero h1{font-size:2rem;margin:10px 0}
+  .hero .lead{font-size:14px;margin-bottom:16px}.btn{padding:7px 13px;font-size:12.5px}
+  td,th{padding:7px 12px !important}.label{margin-bottom:6px}`}),
+/* 21 */ T({id:'neubrutalism', name:'Neubrutalism', cat:'Bold', best:'Startups with attitude, edtech, gen-z products',
+  bg:'#ffeb3b', surface:'#ffffff', surface2:'#fff6d5', text:'#000000', muted:'#333333', primary:'#ff5252', onprimary:'#fff',
+  accent:'#2196f3', borderc:'#000000', borderw:'3px', radius:'0px', radiussm:'0px',
+  shadow:'5px 5px 0 #000', shadowlg:'8px 8px 0 #000', fontd:"'Archivo Black',sans-serif", trans:'0s',
+  css:`.btn{border:3px solid #000;box-shadow:4px 4px 0 #000;font-weight:800;text-transform:uppercase}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000;filter:none}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+  .chip{border-width:2px;box-shadow:2px 2px 0 #000}.badge{border-width:2px;box-shadow:2px 2px 0 #000;color:#000}
+  input,select,textarea{border-width:3px;font-weight:600}
+  .card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #000}
+  .logo-dot{border-radius:0;border:2px solid #000}`}),
+/* 22 */ T({id:'bento-box-grid', name:'Bento Box Grid', cat:'Modern', best:'Product overviews, portfolios, Apple-style marketing',
+  bg:'#f5f5f7', surface:'#ffffff', text:'#1d1d1f', muted:'#6e6e73', primary:'#1d1d1f', accent:'#0071e3',
+  radius:'24px', radiussm:'14px', shadow:'0 4px 6px rgba(0,0,0,.04)', shadowlg:'0 12px 32px rgba(0,0,0,.09)', borderc:'transparent',
+  css:`.card:hover{transform:scale(1.02)}.btn{border-radius:999px}.badge,.chip{border-color:#d2d2d7}`}),
+/* 23 */ T({id:'y2k-aesthetic', name:'Y2K Aesthetic', cat:'Retro', best:'Fashion, music, gen-z brands, playful campaigns',
+  bg:'linear-gradient(160deg,#ffd6f5,#c9f5ff 55%,#e6dcff)', surface:'rgba(255,255,255,.6)', surface2:'rgba(255,255,255,.75)',
+  text:'#3a1b5c', muted:'#7a5c9e', primary:'#ff69b4', accent:'#9400d3', borderc:'rgba(255,255,255,.8)', radius:'20px', radiussm:'999px',
+  shadow:'0 6px 20px rgba(148,0,211,.15)', shadowlg:'0 12px 36px rgba(148,0,211,.25)',
+  css:`body{background:linear-gradient(160deg,#ffd6f5,#c9f5ff 55%,#e6dcff);background-attachment:fixed}
+  .btn{border-radius:999px;background-image:linear-gradient(180deg,rgba(255,255,255,.55),transparent 55%)}
+  .chip{border-radius:999px}
+  h1,h2,h3{font-weight:900;background:linear-gradient(90deg,#ff69b4,#9400d3,#00c4cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat b,.price{background:linear-gradient(90deg,#ff69b4,#9400d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+  input,select,textarea{border-radius:14px;background:rgba(255,255,255,.7)}`}),
+/* 24 */ T({id:'cyberpunk-ui', name:'Cyberpunk UI', cat:'Dark', best:'Games, hacker culture, tech events, edgy brands',
+  bg:'#0d0d0d', surface:'#141414', surface2:'#1c1c1c', text:'#00ff00', muted:'#5c8a5c', primary:'#ff00ff', onprimary:'#fff',
+  accent:'#00ffff', onaccent:'#001a1a', borderc:'#00ff0044', radius:'0px', radiussm:'0px',
+  font:"'Share Tech Mono',monospace", fontd:"'Share Tech Mono',monospace", trans:'0s',
+  shadow:'0 0 14px rgba(0,255,0,.12)', shadowlg:'0 0 30px rgba(255,0,255,.25)',
+  css:`body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+  h1,h2,h3{text-transform:uppercase;text-shadow:2px 2px 0 #ff00ff,-1px -1px 0 #00ffff}
+  .btn{text-transform:uppercase;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+  .card,.stat,.price-card,.form-card{border-left-width:3px}
+  .nav{border-bottom-color:#00ff00}`}),
+/* 25 */ T({id:'organic-biophilic', name:'Organic Biophilic', cat:'Natural', best:'Wellness, sustainability, food, outdoor brands',
+  bg:'#f5f5dc', surface:'#fffef0', surface2:'#ececd0', text:'#2f3b22', muted:'#6f7a5a', primary:'#228b22', onprimary:'#fff',
+  accent:'#8b4513', onaccent:'#fff', radius:'28px', radiussm:'18px', borderc:'#d8d8b8',
+  shadow:'0 8px 32px rgba(60,80,40,.09)', shadowlg:'0 16px 44px rgba(60,80,40,.14)',
+  css:`.card{border-radius:34px 22px 30px 20px}.stat{border-radius:22px 30px 20px 32px}
+  .price-card{border-radius:26px 34px 22px 30px}.btn{border-radius:999px}
+  input,select,textarea{border-radius:16px 12px 14px 10px;background:#fffef0}`}),
+/* 26 */ T({id:'ai-native-ui', name:'AI-Native UI', cat:'Modern', best:'AI assistants, copilots, chat-first products',
+  bg:'#f9fafb', surface:'#ffffff', text:'#111827', muted:'#6b7280', primary:'#6366f1', accent:'#6366f1',
+  radius:'16px', radiussm:'10px', shadow:'0 1px 3px rgba(17,24,39,.06)', shadowlg:'0 10px 30px rgba(99,102,241,.14)',
+  css:`.card{border-left:3px solid #6366f1}
+  .badge{border-color:#c7d2fe;color:#6366f1}
+  @keyframes pulse{50%{opacity:.4}}
+  .badge{animation:pulse 2s infinite}
+  input,select,textarea{border-radius:12px}
+  .btn{border-radius:12px}`}),
+/* 27 */ T({id:'memphis-design', name:'Memphis Design', cat:'Playful', best:'Kids, creative events, bold lifestyle brands',
+  bg:'#fffdf5', surface:'#ffffff', text:'#222', muted:'#666', primary:'#ff71ce', accent:'#6a7bb4', onaccent:'#fff',
+  borderc:'#222', borderw:'2px', radius:'14px', radiussm:'8px', fontd:"'Archivo Black',sans-serif",
+  shadow:'4px 4px 0 rgba(0,0,0,.9)', shadowlg:'6px 6px 0 rgba(0,0,0,.9)',
+  css:`body{background-image:radial-gradient(#ffce5c 2px,transparent 2px),radial-gradient(#86ccca 2px,transparent 2px);background-size:90px 90px;background-position:0 0,45px 45px}
+  .card:nth-child(1){transform:rotate(-1.2deg)}.card:nth-child(3){transform:rotate(1.1deg)}
+  .card:hover{transform:rotate(0) scale(1.03)}
+  .stat:nth-child(odd){background:#ffce5c}.stat:nth-child(even){background:#86ccca}
+  .stat span{color:#333}.stat b{color:#111}
+  .chip{border-radius:999px}
+  .btn:nth-child(odd){border-radius:999px}`}),
+/* 28 */ T({id:'dimensional-layering', name:'Dimensional Layering', cat:'Modern', best:'Complex SaaS, design-forward products',
+  bg:'#f5f5f5', surface:'#ffffff', primary:'#111', accent:'#5e6ad2', radius:'12px', radiussm:'8px',
+  shadow:'0 1px 3px rgba(0,0,0,.1)', shadowlg:'0 20px 40px rgba(0,0,0,.15)',
+  css:`.stat:nth-child(1){box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  .stat:nth-child(2){box-shadow:0 4px 6px rgba(0,0,0,.1);transform:translateY(-4px)}
+  .stat:nth-child(3){box-shadow:0 10px 20px rgba(0,0,0,.1);transform:translateY(-8px)}
+  .stat:nth-child(4){box-shadow:0 20px 40px rgba(0,0,0,.15);transform:translateY(-12px)}
+  .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.15)}`}),
+/* 29 */ T({id:'exaggerated-minimalism', name:'Exaggerated Minimalism', cat:'Minimal', best:'Fashion, architecture, luxury, art direction',
+  surface:'#ffffff', text:'#000', muted:'#555', primary:'#000', accent:'#ff2d20', borderc:'#000',
+  radius:'0px', radiussm:'0px', shadow:'none', shadowlg:'none', fontd:"'Archivo Black',sans-serif",
+  css:`.hero h1{font-size:clamp(3rem,10vw,8rem);letter-spacing:-.05em;font-weight:900;line-height:.95}
+  h1,h2,h3{font-weight:900;letter-spacing:-.03em}
+  section{padding:70px 0}.card,.stat,.price-card,.form-card{border:none;border-top:2px solid #000;border-radius:0;padding-left:0;padding-right:0;background:transparent;box-shadow:none}
+  .card:hover{transform:none}
+  table,thead th{background:transparent}`}),
+/* 30 */ T({id:'kinetic-typography', name:'Kinetic Typography', cat:'Expressive', best:'Agency sites, award entries, brand campaigns',
+  bg:'#0a0a0a', surface:'#161616', surface2:'#1f1f1f', text:'#f5f5f5', muted:'#999', primary:'#f5f5f5', onprimary:'#000',
+  accent:'#c8ff00', onaccent:'#131a00', borderc:'#2a2a2a', radius:'4px', radiussm:'2px', fontd:"'Archivo Black',sans-serif",
+  shadow:'none', shadowlg:'none',
+  css:`@keyframes letters{from{opacity:0;transform:translateY(110%) rotate(4deg)}to{opacity:1;transform:none}}
+  .hero h1{display:inline-block;animation:letters .9s cubic-bezier(.2,.8,.2,1) both;text-transform:uppercase;font-size:clamp(2.6rem,7vw,5rem)}
+  h1,h2,h3{text-transform:uppercase}
+  @keyframes gradmove{to{background-position:200% center}}
+  .stat b,.price{background:linear-gradient(90deg,#c8ff00,#00e5ff,#c8ff00);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradmove 3s linear infinite}`}),
+/* 31 */ T({id:'parallax-storytelling', name:'Parallax Storytelling', cat:'Immersive', best:'Brand stories, nonprofits, product launches',
+  bg:'#101828', surface:'#1c2b42', surface2:'#24355a', text:'#eef2f8', muted:'#93a4c0', primary:'#ffb547', onprimary:'#2a1a00',
+  accent:'#6eb6ff', borderc:'rgba(255,255,255,.1)', radius:'16px', radiussm:'10px',
+  shadow:'0 8px 24px rgba(0,0,0,.35)', shadowlg:'0 20px 50px rgba(0,0,0,.45)',
+  css:`.hero{min-height:60vh;display:flex;flex-direction:column;justify-content:center;
+  background:linear-gradient(180deg,transparent,#101828 90%),radial-gradient(circle at 70% 20%,rgba(110,182,255,.25),transparent 55%)}
+  section:nth-of-type(even){background:linear-gradient(180deg,transparent,rgba(255,255,255,.025),transparent)}
+  .card:hover{transform:translateY(-6px) scale(1.01)}`}),
+/* 32 */ T({id:'hud-sci-fi-fui', name:'HUD / Sci-Fi FUI', cat:'Dark', best:'Games, aerospace, security ops, sci-fi experiences',
+  bg:'#020a12', surface:'rgba(0,20,35,.6)', surface2:'rgba(0,30,50,.7)', text:'#00ffff', muted:'#4d8a99', primary:'#00ffff', onprimary:'#00252e',
+  accent:'#ff3131', borderc:'rgba(0,255,255,.4)', radius:'0px', radiussm:'0px',
+  font:"'Share Tech Mono',monospace", fontd:"'Orbitron',monospace",
+  shadow:'0 0 12px rgba(0,255,255,.12)', shadowlg:'0 0 30px rgba(0,255,255,.25)',
+  css:`h1,h2,h3,h4{text-shadow:0 0 8px rgba(0,255,255,.7)}
+  .card,.stat,.price-card,.form-card,.badge,.chip{position:relative;background:rgba(0,20,35,.55)}
+  .card::before,.stat::before{content:"";position:absolute;top:-1px;left:-1px;width:12px;height:12px;border-top:2px solid #00ffff;border-left:2px solid #00ffff}
+  .card::after,.stat::after{content:"";position:absolute;bottom:-1px;right:-1px;width:12px;height:12px;border-bottom:2px solid #00ffff;border-right:2px solid #00ffff}
+  .card,.stat{position:relative}
+  @keyframes blink{50%{opacity:.2}}
+  .badge{animation:blink 1.6s infinite}
+  input,select,textarea{background:rgba(0,20,35,.7);color:#00ffff}`}),
+/* 33 */ T({id:'pixel-art', name:'Pixel Art', cat:'Retro', best:'Indie games, retro brands, playful microsites',
+  bg:'#2b2b3a', surface:'#3c3c54', surface2:'#4a4a66', text:'#f0f0f0', muted:'#a0a0c0', primary:'#e040fb', onprimary:'#fff',
+  accent:'#76ff03', onaccent:'#1a2e00', borderc:'#151520', borderw:'3px', radius:'0px', radiussm:'0px',
+  font:"'Press Start 2P',monospace", fontd:"'Press Start 2P',monospace", trans:'0s',
+  shadow:'4px 4px 0 #151520', shadowlg:'6px 6px 0 #151520',
+  css:`body{font-size:10px;line-height:1.9}
+  .hero h1{font-size:clamp(1.2rem,3.4vw,2rem);line-height:1.6}
+  h1,h2,h3,h4{font-size:1rem;line-height:1.7}
+  .btn{font-size:9px;padding:13px 16px;box-shadow:3px 3px 0 #151520}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #151520}
+  .stat b{font-size:16px}.card h3{font-size:11px}
+  input,select,textarea{font-size:10px;font-family:'Press Start 2P',monospace}
+  .lead,.card p,td{font-size:10px}.label,.badge,.chip{font-size:8px}`}),
+/* 34 */ T({id:'spatial-ui-visionos', name:'Spatial UI (VisionOS)', cat:'Immersive', best:'Spatial computing, premium media, immersive apps',
+  bg:'#10131f', surface:'rgba(255,255,255,.14)', surface2:'rgba(255,255,255,.2)', text:'#ffffff', muted:'rgba(255,255,255,.7)',
+  primary:'rgba(255,255,255,.9)', onprimary:'#1c2333', accent:'#64d2ff', onaccent:'#002233', borderc:'rgba(255,255,255,.22)',
+  radius:'24px', radiussm:'16px', shadow:'0 8px 32px rgba(0,0,0,.3)', shadowlg:'0 20px 60px rgba(0,0,0,.4)',
+  css:`body{background:radial-gradient(circle at 30% 15%,#2c3a5e,transparent 55%),radial-gradient(circle at 75% 80%,#43265a,transparent 55%),#10131f;background-attachment:fixed}
+  .card,.stat,.price-card,.form-card,table,.nav,.badge,.chip{backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);background:rgba(255,255,255,.13)}
+  .card:hover,.price-card:hover{transform:scale(1.02)}
+  input,select,textarea{background:rgba(255,255,255,.12);color:#fff}input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
+  .price-card.featured{background:rgba(255,255,255,.24)}
+  .btn{border-radius:999px}`}),
+/* 35 */ T({id:'e-ink-paper', name:'E-Ink / Paper', cat:'Print', best:'Reading apps, documentation, long-form content',
+  bg:'#fdfbf7', surface:'#f5f2ea', surface2:'#eae5d8', text:'#1a1a1a', muted:'#5a5a5a', primary:'#1a1a1a', accent:'#1a1a1a', onaccent:'#fdfbf7',
+  borderc:'#d8d2c2', radius:'0px', radiussm:'0px', font:"Georgia,serif", fontd:"Georgia,serif", trans:'0s',
+  shadow:'none', shadowlg:'none',
+  css:`body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")}
+  .btn{border:1px solid #1a1a1a;border-radius:0}.btn-primary{background:#1a1a1a}
+  .hero h1{font-weight:400;font-style:italic}
+  a{text-decoration:underline}`}),
+/* 36 */ T({id:'gen-z-chaos-maximalism', name:'Gen Z Chaos / Maximalism', cat:'Expressive', best:'Viral campaigns, music, fashion drops',
+  bg:'#fff200', surface:'#ffffff', text:'#000', muted:'#333', primary:'#ff00ff', onprimary:'#fff', accent:'#0000ff',
+  borderc:'#000', borderw:'3px', radius:'0px', radiussm:'999px', fontd:"'Archivo Black',sans-serif", trans:'0s',
+  shadow:'6px 6px 0 #000', shadowlg:'8px 8px 0 #ff00ff',
+  css:`h1,h2,h3{text-transform:uppercase}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.6rem);text-shadow:4px 4px 0 #ff00ff,8px 8px 0 #00ffff}
+  .stat:nth-child(1){background:#ff00ff;transform:rotate(-2deg)}.stat:nth-child(1) *{color:#fff}
+  .stat:nth-child(2){background:#00ff00;transform:rotate(1.5deg)}
+  .stat:nth-child(3){background:#0000ff;transform:rotate(-1deg)}.stat:nth-child(3) *{color:#fff}
+  .stat:nth-child(4){background:#ff6b00;transform:rotate(2deg)}
+  .stat span{color:inherit}
+  .card:nth-child(2){transform:rotate(-1.4deg)}
+  .btn{text-transform:uppercase;font-weight:900}
+  .btn:hover{transform:rotate(-1.5deg) scale(1.06);filter:none}`}),
+/* 37 */ T({id:'biomimetic-organic-2-0', name:'Biomimetic / Organic 2.0', cat:'Experimental', best:'Science, biotech, immersive art, wellness tech',
+  bg:'#03141a', surface:'#072630', surface2:'#0a3340', text:'#d8fff2', muted:'#5f9e8e', primary:'#00ff41', onprimary:'#003310',
+  accent:'#00ffff', onaccent:'#002b2b', borderc:'rgba(0,255,150,.2)', radius:'32px', radiussm:'20px',
+  shadow:'0 0 24px rgba(0,255,130,.08)', shadowlg:'0 0 50px rgba(0,255,180,.15)',
+  css:`@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+  .card,.price-card{animation:breathe 4s ease-in-out infinite;border-radius:38px 26px 34px 22px}
+  .stat{border-radius:24px 36px 22px 34px}
+  .btn{border-radius:999px}
+  h1,h2,h3{text-shadow:0 0 18px rgba(0,255,150,.35)}`}),
+/* 38 */ T({id:'anti-polish-raw-aesthetic', name:'Anti-Polish / Raw', cat:'Raw', best:'Zines, indie art, anti-corporate brands, portfolios',
+  bg:'#fafaf8', surface:'#ffffff', surface2:'#f0efe8', text:'#1a1a1a', muted:'#4a4a4a', primary:'#1a1a1a', accent:'#c4a77d', onaccent:'#1a1a1a',
+  borderc:'#1a1a1a', borderw:'2px', radius:'2px', radiussm:'1px', font:"'Caveat',cursive", fontd:"'Caveat',cursive", trans:'0s',
+  shadow:'none', shadowlg:'3px 3px 0 rgba(0,0,0,.12)',
+  css:`body{font-size:21px}
+  .card:nth-child(1){transform:rotate(-1.6deg)}.card:nth-child(2){transform:rotate(1.2deg)}.card:nth-child(3){transform:rotate(-.8deg)}
+  .stat:nth-child(odd){transform:rotate(-.7deg)}.stat:nth-child(even){transform:rotate(.9deg)}
+  input,select,textarea{border-style:dashed;font-family:'Caveat',cursive;font-size:20px}
+  .badge,.chip{border-style:dashed}
+  .lead,.card p,td,.small{font-size:19px}
+  .btn{font-size:19px}`}),
+/* 39 */ T({id:'tactile-digital-deformable-ui', name:'Tactile / Deformable UI', cat:'Playful', best:'Mobile apps, gaming UI, playful consumer products',
+  bg:'#f0f4ff', surface:'#ffffff', text:'#2b3445', muted:'#78849c', primary:'#ff9ecd', onprimary:'#4a1030', accent:'#5b8cff',
+  radius:'20px', radiussm:'14px', borderc:'#dde4f5',
+  shadow:'0 10px 30px rgba(90,110,180,.16)', shadowlg:'0 18px 44px rgba(90,110,180,.22)',
+  css:`.btn{background-image:linear-gradient(135deg,rgba(255,255,255,.5),transparent 60%);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+  .btn:hover{transform:scale(1.07)}
+  .btn:active{transform:scale(.9,.85)}
+  .card,.stat,.price-card{transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+  .card:active{transform:scale(.96)}`}),
+/* 40 */ T({id:'nature-distilled', name:'Nature Distilled', cat:'Natural', best:'Artisan goods, organic food, spa/beauty, home decor',
+  bg:'#f5f0e1', surface:'#fbf7ec', surface2:'#efe8d5', text:'#3d3126', muted:'#8a7a62', primary:'#c67b5c', onprimary:'#fff',
+  accent:'#6b7b3c', onaccent:'#fff', borderc:'#ddd2ba', radius:'14px', radiussm:'9px',
+  shadow:'0 4px 14px rgba(120,95,60,.1)', shadowlg:'0 12px 32px rgba(120,95,60,.14)',
+  css:`body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.7'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+  .card,.stat{border-radius:18px 12px 16px 10px}.btn{border-radius:999px}`}),
+/* 41 */ T({id:'interactive-cursor-design', name:'Interactive Cursor', cat:'Experimental', best:'Creative portfolios, agency sites, showcases',
+  bg:'#0e0e10', surface:'#17171b', surface2:'#1f1f26', text:'#f2f2f5', muted:'#8b8b96', primary:'#ffffff', onprimary:'#000000',
+  accent:'#ffffff', onaccent:'#000', borderc:'#2a2a32', radius:'12px', radiussm:'8px',
+  shadow:'none', shadowlg:'0 12px 40px rgba(0,0,0,.5)',
+  css:`.card:hover{transform:scale(1.03)}.btn:hover{transform:scale(1.06)}`}),
+/* 41b — same look as interactive-cursor-design, without the custom cursor */ T({id:'dark-neutral', name:'Dark Neutral', cat:'Dark', best:'Portfolios, agencies, showcases — clean dark UI',
+  bg:'#0e0e10', surface:'#17171b', surface2:'#1f1f26', text:'#f2f2f5', muted:'#8b8b96', primary:'#ffffff', onprimary:'#000000',
+  accent:'#ffffff', onaccent:'#000', borderc:'#2a2a32', radius:'12px', radiussm:'8px',
+  shadow:'none', shadowlg:'0 12px 40px rgba(0,0,0,.5)',
+  css:`.card:hover{transform:scale(1.03)}.btn:hover{transform:scale(1.06)}`}),
+/* 42 */ T({id:'voice-first-multimodal', name:'Voice-First Multimodal', cat:'Calm', best:'Voice assistants, smart home, hands-free tools',
+  bg:'#fafafa', surface:'#ffffff', text:'#2c3440', muted:'#75808f', primary:'#6b8faf', accent:'#9b8fbb', onaccent:'#fff',
+  radius:'18px', radiussm:'12px', borderc:'#e3e7ec',
+  shadow:'0 3px 10px rgba(80,100,130,.08)', shadowlg:'0 12px 32px rgba(80,100,130,.14)',
+  css:`@keyframes wave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+  .badge{border-radius:999px}
+  .stat b::after{content:"";display:inline-block;width:4px;height:16px;background:var(--accent);margin-left:8px;border-radius:2px;animation:wave 1.2s ease-in-out infinite}
+  .btn{border-radius:999px}`}),
+/* 43 */ T({id:'3d-product-preview', name:'3D Product Preview', cat:'Commerce', best:'E-commerce, furniture, electronics, configurators',
+  bg:'#f5f5f5', surface:'#ffffff', text:'#1f2937', muted:'#6b7280', primary:'#111827', accent:'#3b82f6',
+  radius:'12px', radiussm:'8px', shadow:'0 2px 8px rgba(0,0,0,.07)', shadowlg:'0 24px 60px rgba(0,0,0,.16)',
+  css:`.card:hover{transform:perspective(800px) rotateY(-3deg) rotateX(1.5deg);box-shadow:0 24px 60px rgba(0,0,0,.16)}
+  .price-card.featured{transform:scale(1.03)}
+  .icon{box-shadow:0 6px 14px rgba(0,0,0,.25)}`}),
+/* 44 */ T({id:'editorial-grid-magazine', name:'Editorial / Magazine', cat:'Print', best:'News, magazines, long-form journalism, publishing',
+  bg:'#ffffff', surface:'#ffffff', surface2:'#f5f2ec', text:'#111', muted:'#555', primary:'#111', accent:'#c0392b',
+  borderc:'#111', radius:'0px', radiussm:'0px', font:"Georgia,serif", fontd:"'Playfair Display',serif",
+  shadow:'none', shadowlg:'none',
+  css:`.hero h1{font-style:italic;font-weight:900}
+  .hero .lead::first-letter{font-size:3.2em;float:left;line-height:.85;padding-right:10px;font-family:'Playfair Display',serif;font-weight:900}
+  .card,.stat,.price-card,.form-card{border:none;border-top:3px solid #111;border-radius:0;box-shadow:none;background:transparent;padding-left:0;padding-right:0}
+  .card:hover{transform:none}
+  table,th,td{background:transparent}
+  h1,h2,h3{font-weight:900}`}),
+/* 45 */ T({id:'vintage-analog-retro-film', name:'Vintage Analog / Retro Film', cat:'Retro', best:'Photography, vinyl/music, vintage fashion, cafés',
+  bg:'#f5e6c8', surface:'#faf0dd', surface2:'#efe0c0', text:'#4a3828', muted:'#8a7358', primary:'#4a7b7c', onprimary:'#fff',
+  accent:'#c4703f', onaccent:'#fff', borderc:'#d4bc96', radius:'4px', radiussm:'2px', font:"Georgia,serif", fontd:"Georgia,serif",
+  shadow:'0 3px 10px rgba(90,60,20,.15)', shadowlg:'0 10px 28px rgba(90,60,20,.2)',
+  css:`body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E")}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:98;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(120,80,20,.22))}
+  .card,.price-card{border:8px solid #fdf8ec;box-shadow:0 4px 14px rgba(90,60,20,.25)}
+  .card:nth-child(1){transform:rotate(-1deg)}.card:nth-child(3){transform:rotate(1deg)}
+  img,h1,h2,h3{filter:sepia(.2) contrast(1.05) saturate(.85)}`}),
+/* 46 */ T({id:'bauhaus', name:'Bauhaus', cat:'Classic', best:'Branding-forward apps, onboarding, art/design products',
+  bg:'#f0f0f0', surface:'#ffffff', surface2:'#e4e4e4', text:'#121212', muted:'#555', primary:'#d02020', onprimary:'#fff',
+  accent:'#1040c0', borderc:'#121212', borderw:'2px', radius:'4px', radiussm:'2px', fontd:"'Archivo Black',sans-serif", trans:'0s',
+  shadow:'4px 4px 0 #121212', shadowlg:'6px 6px 0 #121212',
+  css:`.logo-dot{border-radius:0;background:#d02020}
+  .stat:nth-child(1){border-top:8px solid #d02020}.stat:nth-child(2){border-top:8px solid #1040c0}
+  .stat:nth-child(3){border-top:8px solid #f0c020}.stat:nth-child(4){border-top:8px solid #121212}
+  .btn{text-transform:uppercase;letter-spacing:.05em}
+  .btn:active{transform:translate(2px,2px);box-shadow:none}
+  .hero h1{text-transform:uppercase}`}),
+/* 47 */ T({id:'material-you-md3-mobile', name:'Material 3 Expressive', cat:'Design System', best:'Android/Pixel-aligned products',
+  bg:'#fffbfe', surface:'#f3edf7', surface2:'#e8def8', text:'#1c1b1f', muted:'#625b71', primary:'#6750a4', accent:'#6750a4',
+  borderc:'#cac4d0', radius:'16px', radiussm:'12px',
+  shadow:'0 1px 3px rgba(0,0,0,.1)', shadowlg:'0 6px 18px rgba(0,0,0,.12)',
+  css:`.btn{border-radius:999px;padding-left:24px;padding-right:24px}
+  .btn-outline{background:transparent;color:#6750a4;border-color:#79747e}
+  .chip{border-radius:8px}
+  .badge{background:#e8def8;color:#1d192b;border-color:transparent}
+  .price-card.featured{background:#6750a4}`}),
+/* 48 */ T({id:'fluent-2', name:'Fluent 2 (Microsoft)', cat:'Design System', best:'Microsoft 365, Windows, enterprise LOB tools',
+  bg:'#fafafa', surface:'#ffffff', surface2:'#f3f3f3', text:'#242424', muted:'#616161', primary:'#0f6cbd', accent:'#0f6cbd',
+  borderc:'#d1d1d1', radius:'6px', radiussm:'4px', font:"'Segoe UI',system-ui,sans-serif", fontd:"'Segoe UI',system-ui,sans-serif",
+  shadow:'0 1px 2px rgba(0,0,0,.14), 0 0 2px rgba(0,0,0,.12)', shadowlg:'0 8px 16px rgba(0,0,0,.14), 0 0 2px rgba(0,0,0,.12)',
+  css:`.btn{border-radius:4px}.btn-primary:hover{filter:none;background:#115ea3}
+  *:focus-visible{outline:2px solid #0f6cbd !important;outline-offset:1px}`}),
+/* 49 */ T({id:'shopify-polaris', name:'Shopify Polaris', cat:'Design System', best:'E-commerce admin, merchant tools',
+  bg:'#f6f6f7', surface:'#ffffff', surface2:'#f1f1f2', text:'#1a1a1a', muted:'#616161', primary:'#1a1a1a', accent:'#005bd3',
+  borderc:'#e3e3e3', radius:'12px', radiussm:'8px',
+  shadow:'0 1px 0 rgba(0,0,0,.05)', shadowlg:'0 4px 16px rgba(0,0,0,.1)',
+  css:`.btn{border-radius:8px;font-weight:500}
+  .btn-primary{box-shadow:inset 0 -1px 0 rgba(0,0,0,.2),0 1px 0 rgba(0,0,0,.05)}
+  .btn-outline{box-shadow:inset 0 0 0 1px #c9c9c9;border-color:transparent}`}),
+/* 50 */ T({id:'spectrum-design-system', name:'Adobe Spectrum', cat:'Design System', best:'Creative tools, media workflows, document products',
+  bg:'#f8f8f8', surface:'#ffffff', surface2:'#efefef', text:'#222222', muted:'#6e6e6e', primary:'#0265dc', accent:'#0265dc',
+  borderc:'#d5d5d5', radius:'6px', radiussm:'4px',
+  shadow:'0 1px 2px rgba(0,0,0,.08)', shadowlg:'0 6px 20px rgba(0,0,0,.12)',
+  css:`.btn{border-radius:999px;font-weight:700}
+  .btn-outline{border-width:2px;color:#0265dc;border-color:#0265dc}
+  *:focus-visible{outline:2px solid #0265dc !important;outline-offset:2px}`}),
+/* 51 */ T({id:'apple-native-experience', name:'Apple Native', cat:'Design System', best:'iOS/macOS-feeling productivity, settings, media apps',
+  bg:'#f2f2f7', surface:'#ffffff', surface2:'#f2f2f7', text:'#000000', muted:'#6c6c70', primary:'#007aff', accent:'#007aff',
+  borderc:'#d1d1d6', radius:'12px', radiussm:'8px', font:"-apple-system,'SF Pro Text',system-ui,sans-serif", fontd:"-apple-system,'SF Pro Display',system-ui,sans-serif",
+  shadow:'0 0.5px 2px rgba(0,0,0,.08)', shadowlg:'0 8px 24px rgba(0,0,0,.12)',
+  css:`.btn{border-radius:999px;font-weight:600}
+  h1,h2,h3{font-weight:700;letter-spacing:-.01em}
+  .nav{background:rgba(255,255,255,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  input,select,textarea{background:#f2f2f7;border-color:transparent}`}),
+];
+
+/* ============ engine ============ */
+const root = document.documentElement;
+const xcss = document.getElementById('xcss');
+const chipsEl = document.getElementById('dChips');
+let cur = 0;
+
+THEMES.forEach((t,i)=>{
+  const b = document.createElement('button');
+  b.className = 'dchip'; b.textContent = t.name; b.dataset.i = i;
+  b.onclick = ()=>apply(i,true);
+  chipsEl.appendChild(b);
+});
+const chipBtns = [...chipsEl.children];
+
+function apply(i, push){
+  applied = true;
+  cur = (i+THEMES.length)%THEMES.length;
+  const t = THEMES[cur];
+  const v = {
+    '--bg':t.bg,'--surface':t.surface,'--surface2':t.surface2,'--text':t.text,'--muted':t.muted,
+    '--primary':t.primary,'--onprimary':t.onprimary,'--accent':t.accent,'--onaccent':t.onaccent,
+    '--borderc':t.borderc,'--borderw':t.borderw,'--radius':t.radius,'--radius-sm':t.radiussm,
+    '--shadow':t.shadow,'--shadow-lg':t.shadowlg,'--font':t.font,'--fontd':t.fontd,
+    '--trans':t.trans,'--tt':t.tt,'--ls':t.ls
+  };
+  for(const k in v) root.style.setProperty(k,v[k]);
+  xcss.textContent = t.css;
+  document.body.dataset.style = t.id;
+  document.getElementById('dName').textContent = t.name;
+  document.getElementById('dCat').textContent = t.cat;
+  document.getElementById('dBest').textContent = 'Best for: '+t.best;
+  document.getElementById('dCount').textContent = (cur+1)+' / '+THEMES.length;
+  chipBtns.forEach((c,j)=>c.classList.toggle('active', j===cur));
+  chipBtns[cur].scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+  const pp = document.getElementById('promptPanel');
+  if(pp && pp.classList.contains('open')) document.getElementById('promptText').value = promptFor(t);
+  if(push) history.replaceState(null,'','#'+t.id);
+}
+/* ============ style prompt export ============ */
+function promptFor(t){
+  const gradNote = t.bg.includes('gradient') ? '  /* note: --bg is a gradient — apply it as the body background */\n' : '';
+  const fontSame = t.font===t.fontd;
+  let s = `Style specification: "${t.name}" (${t.cat})
+Apply this visual style to the entire UI of the web app you are building — every page, component, button, form and table. Do not mix in other styles.
+
+Best for: ${t.best}
+
+DESIGN TOKENS — implement as CSS variables:
+:root{
+${gradNote}  --bg: ${t.bg};
+  --surface: ${t.surface};      /* cards, panels, nav */
+  --surface2: ${t.surface2};    /* hover states, table headers, nested surfaces */
+  --text: ${t.text};
+  --muted: ${t.muted};          /* secondary text, captions, placeholders */
+  --primary: ${t.primary};      /* primary buttons */
+  --onprimary: ${t.onprimary};  /* text/icon on primary buttons */
+  --accent: ${t.accent};        /* links, highlights, focus */
+  --onaccent: ${t.onaccent};
+  --borderc: ${t.borderc};
+  --borderw: ${t.borderw};
+  --radius: ${t.radius};        /* cards, buttons */
+  --radius-sm: ${t.radiussm};   /* inputs, small elements */
+  --shadow: ${t.shadow};
+  --shadow-lg: ${t.shadowlg};
+  --font: ${t.font};
+  --font-display: ${t.fontd};
+  --trans: ${t.trans};          /* base transition duration */
+  --info: #2563eb; --success: #16a34a; --warn: #d97706; --error: #dc2626;
+}
+
+RULES
+- Body font: ${t.font}.${fontSame?' Headings use the same family.':' Headings/display type: '+t.fontd+'.'}
+- Transitions: ${t.trans==='0s'?'instant (0s) — no smooth animations anywhere':t.trans+' ease on hover/state changes'}.
+- Semantic colors (success/warn/error/info) are only for feedback states, never decoration.
+- Interactive elements need visible hover/focus/active states in this palette.
+- Keep contrast readable: text on --bg and --surface must stay legible (aim for WCAG 4.5:1).`;
+  if(t.tt!=='none') s += `\n- Headings and buttons use text-transform: ${t.tt}.`;
+  if(t.ls!=='0') s += `\n- Heading letter-spacing: ${t.ls}.`;
+  if(t.css) s += `\n\nSTYLE-SPECIFIC EFFECTS — this is what makes it "${t.name}". Implement these CSS techniques in your components (they reference demo class names; map them to your own structure):\n\n${t.css}`;
+  return s;
+}
+
+const promptPanel = document.getElementById('promptPanel');
+const promptText = document.getElementById('promptText');
+const dCopy = document.getElementById('dCopy');
+document.getElementById('dView').onclick = ()=>{
+  promptPanel.classList.toggle('open');
+  if(promptPanel.classList.contains('open')){
+    promptText.value = promptFor(THEMES[cur]);
+    document.getElementById('dView').textContent = 'Hide prompt';
+  } else {
+    document.getElementById('dView').textContent = 'View prompt';
+  }
+};
+dCopy.onclick = ()=>{
+  const txt = promptFor(THEMES[cur]);
+  const done = ()=>{
+    dCopy.textContent = '✓ Copied';
+    dCopy.classList.add('copied');
+    setTimeout(()=>{ dCopy.textContent='Copy style prompt'; dCopy.classList.remove('copied'); }, 1500);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt, done));
+  } else fallbackCopy(txt, done);
+};
+function fallbackCopy(txt, done){
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){ promptPanel.classList.add('open'); promptText.value = txt; }
+  document.body.removeChild(ta);
+}
+
+document.getElementById('dPrev').onclick = ()=>apply(cur-1,true);
+document.getElementById('dNext').onclick = ()=>apply(cur+1,true);
+
+/* vertical wheel over the chip row scrolls it sideways */
+chipsEl.addEventListener('wheel', e=>{
+  if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+    e.preventDefault();
+    chipsEl.scrollLeft += e.deltaY;
+  }
+}, {passive:false});
+
+/* demo links are decoration — don't let them touch the hash */
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click', e=>e.preventDefault()));
+document.addEventListener('keydown', e=>{
+  if(e.target.matches('input,textarea,select')) return;
+  if(e.key==='ArrowRight') apply(cur+1,true);
+  if(e.key==='ArrowLeft') apply(cur-1,true);
+});
+
+/* custom cursor — only for interactive-cursor-design */
+const dot = document.createElement('div');
+dot.style.cssText = 'position:fixed;width:22px;height:22px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s;display:none';
+document.body.appendChild(dot);
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function loop(){
+  cx+=(mx-cx)*.22; cy+=(my-cy)*.22;
+  const on = document.body.dataset.style==='interactive-cursor-design';
+  dot.style.display = on?'block':'none';
+  if(on){
+    dot.style.left=cx+'px'; dot.style.top=cy+'px';
+    const hov = document.elementFromPoint(mx,my)?.closest('a,button,.card,input,select,textarea,label');
+    dot.style.width = hov?'52px':'22px'; dot.style.height = hov?'52px':'22px';
+  }
+  requestAnimationFrame(loop);
+})();
+
+/* init from hash */
+let applied = false;
+function fromHash(){
+  const h = location.hash.slice(1);
+  if(!h){ if(!applied) apply(0, false); return; } /* empty hash (demo links) must not reset the chosen style */
+  const idx = THEMES.findIndex(t=>t.id===h);
+  if(idx>=0) apply(idx, false);
+}
+window.addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</body>
+</html>
